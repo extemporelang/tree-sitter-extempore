@@ -1,3 +1,5 @@
 build/
 prebuilds/
 *.wasm
+*.egg-info/
+__pycache__/

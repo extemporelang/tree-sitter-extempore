@@ -29,6 +29,10 @@ jobs:
           tree-sitter build -o build/extempore.so
           ts_query_ls check --format "$PWD/queries"
 
+      # extempore's telemetry display highlights with these
+      - name: Python bindings build and load the queries
+        run: uv run --no-project --with . --with tree-sitter python -m unittest discover bindings/python/tests
+
   corpus:
     name: Parse the Extempore source tree
     runs-on: ubuntu-latest

@@ -53,6 +53,21 @@ For evaluation, completion and diagnostics, add Extempore's language server
 names and its locals convention (`@local.definition.variable.parameter`), so
 other editors will need their own.
 
+## Python
+
+`pyproject.toml` and `bindings/python` make the repository a Python package,
+`tree_sitter_extempore`, for use with
+[py-tree-sitter](https://github.com/tree-sitter/py-tree-sitter). It isn't on
+PyPI: install it from a tag, which compiles the parser, so needs a C compiler.
+
+```bash
+uv pip install tree-sitter "tree-sitter-extempore @ git+https://github.com/extemporelang/tree-sitter-extempore@v0.2.7"
+```
+
+`tree_sitter_extempore.language()` is the grammar, and `HIGHLIGHTS_QUERY`,
+`LOCALS_QUERY` and `TAGS_QUERY` are the queries' text. Extempore's telemetry
+display (`extras/telemetry/display.py`) highlights evaluated code with them.
+
 ## Development
 
 The tools (the tree-sitter CLI and
